@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Studio fixture</title>
+  <link rel="stylesheet" href="../edit-site-visually/assets/editor.css" />
+  <style>
+    body {
+      margin: auto;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 22px;
+      padding: 28px;
+      font: 18px/1.5 system-ui;
+      background: #f6f0ed;
+      color: #2b2239;
+    }
+    section {
+      border-radius: 16px;
+      background: white;
+      padding: 35px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font: 58px/1.1 Georgia;
+      margin: 0;
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 16px;
+      border-radius: 16px;
+    }
+    @media (max-width: 740px) {
+      body {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      aside {
+        position: static;
+      }
+    }
+  </style>
+  <main>
+    <section data-block="intro">
+      <h1 data-edit="headline">Oak &amp; Bay</h1>
+      <p data-edit="description">Click a word to edit. Drag the round arrows, or use the inspector.</p>
+    </section>
+    <section data-block="hours">
+      <h2 data-edit="heading">Open weekdays</h2>
+      <p data-edit="hoursText">Visit from nine until five.</p>
+    </section>
+  </main>
+  <aside></aside>
+  <script type="module">
+    import { mountEditor } from '../edit-site-visually/assets/editor.mjs'
+    // Synthetic fixture only. No real account, persistence, network or AI calls.
+    window.editor = mountEditor({
+      root: document.querySelector('main'),
+      panel: document.querySelector('aside'),
+      canEdit: true,
+      manifest: {
+        text: { headline: 120, description: 250, heading: 120, hoursText: 100 },
+        styles: ['intro', 'hours', 'headline', 'description', 'heading', 'hoursText'],
+        order: ['intro', 'hours'],
+      },
+      onDraft: (draft) => (window.draft = draft),
+      suggest: async ({ prompt }) =>
+        prompt === 'bad' ? { style: { background: 'url(bad)' } } : { style: { color: '#7035ae' } },
+    })
+  </script>
+</html>
