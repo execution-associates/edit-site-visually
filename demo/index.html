@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Studio fixture</title>
+  <title>Oak &amp; Bay | Visual editor demo</title>
   <link rel="stylesheet" href="../edit-site-visually/assets/editor.css" />
   <style>
     body {
@@ -13,17 +13,18 @@
       gap: 22px;
       padding: 28px;
       font: 18px/1.5 system-ui;
-      background: #f6f0ed;
+      background: #efece5;
       color: #2b2239;
     }
     section {
       border-radius: 16px;
-      background: white;
+      background: #fffaf1;
       padding: 35px;
       margin-bottom: 16px;
     }
     h1 {
-      font: 58px/1.1 Georgia;
+      font: 72px/1.1 Georgia;
+      letter-spacing: -3px;
       margin: 0;
     }
     aside {
@@ -32,42 +33,134 @@
       top: 16px;
       border-radius: 16px;
     }
+    header {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+    }
+    header strong {
+      font-size: 18px;
+      letter-spacing: -0.6px;
+    }
+    header small {
+      text-align: right;
+      color: #55475e;
+    }
+    section:first-child {
+      color: #fffaf1;
+      background:
+        linear-gradient(90deg, #291938aa 0 51%, transparent 76%),
+        radial-gradient(circle at 92% 20%, #ffd478 0 8%, transparent 8.2%),
+        radial-gradient(ellipse at 95% 130%, #ac4e40 0 33%, transparent 33.3%),
+        radial-gradient(ellipse at 80% 165%, #dc7d56 0 55%, transparent 55.3%),
+        linear-gradient(120deg, #312343, #633963 68%, #a34e57);
+      padding-block: 46px;
+    }
+    section:first-child p {
+      max-width: 60%;
+      font-size: 19px;
+    }
+    section small {
+      display: block;
+      margin: 0 0 22px;
+      font: 600 12px/1.4 system-ui;
+      letter-spacing: 2px;
+    }
+    section h2 {
+      margin: 0;
+      font: 38px/1.15 Georgia;
+    }
+    section p {
+      margin-bottom: 0;
+    }
+    main {
+      min-width: 0;
+    }
+    aside {
+      box-shadow: 0 16px 32px #3419361f;
+    }
     @media (max-width: 740px) {
       body {
         grid-template-columns: 1fr;
         padding: 10px;
+      }
+      h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+      }
+      section {
+        padding: 22px;
+      }
+      section:first-child p {
+        max-width: 82%;
+      }
+      header strong {
+        font-size: 15px;
+      }
+      header small {
+        font-size: 11px;
+      }
+      aside {
+        min-width: 0;
       }
       aside {
         position: static;
       }
     }
   </style>
+  <header>
+    <strong>Edit Site Visually</strong
+    ><small
+      >Practice draft &middot; Click text to edit &middot; Reload to
+      reset</small
+    >
+  </header>
   <main>
     <section data-block="intro">
+      <small>THE COASTAL STUDIO</small>
       <h1 data-edit="headline">Oak &amp; Bay</h1>
-      <p data-edit="description">Click a word to edit. Drag the round arrows, or use the inspector.</p>
+      <p data-edit="description">
+        Handmade ceramics and weekend workshops by the bay.
+      </p>
     </section>
     <section data-block="hours">
+      <small>VISIT THE STUDIO</small>
       <h2 data-edit="heading">Open weekdays</h2>
-      <p data-edit="hoursText">Visit from nine until five.</p>
+      <p data-edit="hoursText">Visit from nine until five. Walk-ins welcome.</p>
     </section>
   </main>
   <aside></aside>
+  <footer>
+    Try dragging a section or changing the type size. The demo AI always
+    suggests purple. Nothing is saved or published.
+  </footer>
   <script type="module">
-    import { mountEditor } from '../edit-site-visually/assets/editor.mjs'
+    import { mountEditor } from "../edit-site-visually/assets/editor.mjs";
     // Synthetic fixture only. No real account, persistence, network or AI calls.
     window.editor = mountEditor({
-      root: document.querySelector('main'),
-      panel: document.querySelector('aside'),
+      root: document.querySelector("main"),
+      panel: document.querySelector("aside"),
       canEdit: true,
       manifest: {
         text: { headline: 120, description: 250, heading: 120, hoursText: 100 },
-        styles: ['intro', 'hours', 'headline', 'description', 'heading', 'hoursText'],
-        order: ['intro', 'hours'],
+        styles: [
+          "intro",
+          "hours",
+          "headline",
+          "description",
+          "heading",
+          "hoursText",
+        ],
+        order: ["intro", "hours"],
       },
       onDraft: (draft) => (window.draft = draft),
       suggest: async ({ prompt }) =>
-        prompt === 'bad' ? { style: { background: 'url(bad)' } } : { style: { color: '#7035ae' } },
-    })
+        prompt === "bad"
+          ? { style: { background: "url(bad)" } }
+          : { style: { color: "#7035ae" } },
+    });
   </script>
 </html>
